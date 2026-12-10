@@ -8,6 +8,11 @@ def shorten(long_url):
 def expand(code):
     return url_map.get(code,"Not Found")
 while True:
-    long_link=input("Paste a long urlllll:")
+    long_link=input("Paste a url or code or type exit")
     if  long_link=="exit":
         break
+    if  long_link.startswith("http://") or long_link.startswith("https://"): 
+        print("shorten"+shorten(long_link))
+    else:
+        print("expand"+expand(long_link))
+    
